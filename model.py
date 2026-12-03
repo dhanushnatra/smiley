@@ -42,17 +42,17 @@ class FaceClassifier(nn.Module):
 
 # load classses [ angry , sad , ....]
 
-with open('classes.pkl', 'rb') as f:
+with open('./classes.pkl', 'rb') as f:
     exp_classes = pickle.load(f)
     
     
 # load model onto device and use cuda if its available
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-model = FaceClassifier(len(exp_classes))
-state = torch.load('face_classifier.pth', map_location=device)
+model = FaceClassifier(len(exp_classes)).to(device)
+state = torch.load('./face_classifier.pth', map_location=device)
 model.load_state_dict(state)
-model.to(device)
+
 model.eval()
 
 def predict(image_arr):
